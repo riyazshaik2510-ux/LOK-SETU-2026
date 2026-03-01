@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lok-Setu | LPG Gas Service</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/i18n.js"></script>
+    <style>
+        .card-shadow {
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Unified medium scaling */
+        .header-img {
+            width: 100%;
+            max-width: 450px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .navbar {
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+    </style>
+</head>
+
+<body class="bg-light">
+
+    <nav class="navbar py-3 shadow-sm">
+        <div class="container d-flex justify-content-between">
+            <div class="d-flex align-items-center">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/5/55/Emblem_of_India.svg" width="40"
+                    alt="Emblem" class="me-3">
+                <div class="brand-text">
+                    <h3 class="fs-4 mb-0 text-primary fw-bold" data-i18n="brand_name">LOK-SETU</h3>
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <select id="langPicker" class="form-select form-select-sm shadow-sm" style="width: 120px;"
+                    onchange="setLanguage(this.value); applyTranslations();">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी (Hindi)</option>
+                    <option value="te">తెలుగు (Telugu)</option>
+                </select>
+                <a href="dashboard.html" class="btn btn-outline-secondary btn-sm fw-bold"
+                    data-i18n="back_to_dashboard">Back to Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 mb-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card card-shadow p-4">
+
+                    <div class="text-center mb-4">
+                        <div class="d-flex justify-content-center mb-3">
+                            <img src="https://c8.alamy.com/comp/2F63DMA/kochi-kerala-india-february-17-2021-liquid-petroleum-gas-lpg-distributing-in-a-vehicle-for-home-usage-2F63DMA.jpg"
+                                alt="LPG Gas Service" class="header-img">
+                        </div>
+                        <h3 class="fw-bold text-danger" data-i18n="lpg_portal_title">LPG Gas Service Portal</h3>
+                        <p class="text-muted small" data-i18n="lpg_portal_sub">Manage bookings and report distribution
+                            issues</p>
+                    </div>
+
+                    <form id="lpgForm" onsubmit="submitComplaint(event)">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small text-secondary" data-i18n="consumer_id">Consumer
+                                ID</label>
+                            <input type="text" id="lpgId" class="form-control form-control-lg"
+                                placeholder="17-digit ID Number" data-i18n-placeholder="lpg_id_pl" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small text-secondary" data-i18n="select_facility">Select
+                                Facility / Request Type</label>
+                            <select id="lpgService" class="form-select form-select-lg">
+                                <option value="Refill Booking" data-i18n="lpg_opt_refill">Refill Booking Request
+                                </option>
+                                <option value="Delivery Delay" data-i18n="lpg_opt_delay">Cylinder Delivery Delay
+                                </option>
+                                <option value="Leakage Reporting" data-i18n="lpg_opt_leak">⚠️ Gas Leakage Reporting
+                                    (High Priority)</option>
+                                <option value="New Connection" data-i18n="lpg_opt_new">New Connection / KYC Update
+                                </option>
+                                <option value="Subsidy Issue" data-i18n="lpg_opt_subsidy">Subsidy / Payment Related
+                                    Issue</option>
+                                <option value="Agency Issue" data-i18n="lpg_opt_agency">Agency Overcharging / Behavior
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold small text-secondary"
+                                data-i18n="detailed_description">Detailed Description</label>
+                            <textarea id="lpgDesc" class="form-control" rows="4"
+                                placeholder="Mention agency name and specific problem..."
+                                data-i18n-placeholder="lpg_desc_pl" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-danger w-100 btn-lg fw-bold py-3 shadow-sm"
+                            data-i18n="submit_request">Submit Request</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+    <script src="js/firebase-config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Security check for citizen session
+        checkAuth();
+    </script>
+</body>
+
+</html>
